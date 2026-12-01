@@ -1,0 +1,15 @@
+# model weights and large outputs (kept on Kaggle, too big for GitHub)
+*.pth
+*.pt
+*.joblib
+*.ckpt
+# data
+data/
+*.zip
+ham_masks/
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.pyc
+.DS_Store
