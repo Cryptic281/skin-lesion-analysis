@@ -2,6 +2,8 @@
 
 **Morphology-aware deep learning for dermoscopic images**: U-Net segmentation → deep CNN ensemble + clinical ABCDE features → confidence-gated fusion → continuous 0–100 risk score, with Grad-CAM explanations and a Gradio demo.
 
+**🔗 Live demo:** https://huggingface.co/spaces/Tycoon281/skin-lesion-analysis
+
 > ⚠️ **Research prototype for a student project. Not a medical device and not a diagnosis.** Anyone with a skin concern should see a dermatologist.
 
 ![Demo screenshot](results/figures/demo_screenshot.png)
@@ -111,11 +113,11 @@ The notebooks were written for **Kaggle** (GPU T4, Internet on) and read their i
 3. `05_abcde_features`: inputs HAM10000 + notebook 01 → `abcde_features.csv`
 4. `06_tta_ensemble`: inputs 02–04 → `ensemble_tta_probs.csv`
 5. `07_confidence_gated_fusion`: inputs 02, 05, 06 → `fusion_model.joblib`, `fusion_config.json`, `fused_predictions.csv`
-6. `08_risk_score_and_demo`: inputs 01–04, 07 → risk evaluation. For the live demo, use **Run All in the editor** to get a public `gradio.live` link.
+6. `08_risk_score_and_demo`: inputs 01–04, 07 → risk evaluation. For a temporary demo on Kaggle, use **Run All in the editor** to get a `gradio.live` link. The permanent demo runs on [Hugging Face Spaces](https://huggingface.co/spaces/Tycoon281/skin-lesion-analysis).
 
 `06_tta_ensemble` also loads a ConvNeXt-Tiny 25-epoch model that was only used for the ablation. The saved ensemble uses the three models above.
 
-**Model weights are not stored in this repo.** The ConvNeXt checkpoint is about 111 MB, over GitHub's 100 MB file limit. They are the outputs of the Kaggle notebooks.
+**Model weights are not stored in this repo.** The ConvNeXt checkpoint is about 111 MB, over GitHub's 100 MB file limit. They are the outputs of the Kaggle notebooks, and they are also in the [Hugging Face Space](https://huggingface.co/spaces/Tycoon281/skin-lesion-analysis/tree/main/models).
 
 ```bash
 pip install -r requirements.txt
